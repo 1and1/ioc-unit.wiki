@@ -22,14 +22,19 @@ with the following features:
 
 **beansXml**: a description of the beans.xml as it would be defined if the BeanDeploymentArchive was real
 
-     * a list of Interceptorclasses containing 
-        * default - designed by cdi-unit and as 
-        * discovered during analyzing the Test-Class
-     * a list of Decorator classes as discovered during analyzing the testclass
-     * a list of alternative classes as they get discovered during analyzing the testclass
-     * a list of alternative stereotypes
-        * _ProducesAlternative_ defined by cdi-unit
-        * Stereotype-Annotations discovered during analyzing but only if they are also annotated by @Alternative
+* a list of Interceptorclasses containing 
+   * default - designed by cdi-unit and as 
+   * discovered during analyzing the Test-Class
+* a list of Decorator classes as discovered during analyzing the testclass
+* a list of activated alternative classes as they get discovered during analyzing the testclass
+* beanDiscoveryMode: BeanDiscoveryMode.ANNOTATED: Since as will be recognized later, the deployment already delivers all discovered beans, this mode should not be an issue. **TO Be Tested** 
+* a list of alternative stereotypes
+   * _ProducesAlternative_ defined by cdi-unit
+   * Stereotype-Annotations discovered during analyzing but only if they are also annotated by @Alternative
+* Scanning: EMPTY_SCANNING
+* a URL **file:cdi-unit**
+* a version: cdi-unit
+* isTrimmed: false (weld 2.4)
 
 
 # Classpath
