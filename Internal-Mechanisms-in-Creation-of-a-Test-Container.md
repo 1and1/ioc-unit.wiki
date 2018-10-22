@@ -55,25 +55,7 @@ with the following features:
 
 ## The discovery-mechanism (_Beandetection_)
 
-The following sets are used:
 
-|Name|Function|
-|:----------------:|-------------|
-|classesToProcess| the current set of classes to process |
-|discoveredClasses| the classes as found to be used as CDI-Beans |
-|classesProcessed| the classes already processed. They may not be found in classesToProcess anymore|
-|classesToIgnore| classes which may not be added to classesToProcess|
-
-
-First so called cdi-Classpathes are identified. These are the currently directories containing binary classfiles (i.e. target/classes, target/test-classes) and all jars in the classpath containing a beans.xml.
-
-
-The classes used to create the container are discovered by first initializing a list of classes to be handled as seed.
-This seed is extended subsequently. 
-
-
-For each class
-* 
 
 
 # Classpath
