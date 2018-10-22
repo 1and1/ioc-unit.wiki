@@ -11,7 +11,7 @@ During _initialize_ the overloaded method _createDeployment_ is called. That giv
 
 As soon as the container is created a JNDI-Factory of type: _org.jglue.cdiunit.internal.naming.CdiUnitContextFactory_ is registered and the _Beanmanager_ as it was created by the container during _initialize_ is registered by the name "java:comp/BeanManager".
 
-If during initialization an exception is encountered and the test-method might cover the type of the exception, the exception gets ignored. The container is not started and the testmethod returns immediately. This makes it possible to check for expected exceptions during the tests of cdi-unit by using @Test(expected ...)
+If during initialization an exception is encountered and the test-method does cover the type of the exception, the exception gets ignored. The container is not started and the testmethod returns immediately. This makes it possible to check for expected exceptions during the tests of cdi-unit by using @Test(expected ...)
 
 After each test the container is closed by calling Weld##shutdown.
 
@@ -21,8 +21,8 @@ Weld##_createDeployment_ creates an object derived from the class: _org.jboss.we
 
 During creation an algorithm is used to discover the classes which should comprise the container. This algorithm 
 
-* starts at the testclass, 
-* looks at the superclasses of the testclasses,  
+* first analyzes the testclass, 
+* looks at the superclasses of the testclass,  
 * evaluates special annotations
 * evaluates injectionpoints of the discovered classes
 
@@ -55,8 +55,18 @@ with the following features:
 
 ## The discovery-mechanism (_Beandetection_)
 
+The following sets are used:
+
+|Name|Function|
+|:----------------:|-------------|
+|classesToProcess| the current set of classes to process |
+|discoveredClasses| the classes as found to be used as CDI-Beans |
+|classesProcessed| the classes already processed. They may not be found in classesToProcess anymore|
+|classesToIgnore| classes which may not be added to classesToProcess|
+
 
 First so called cdi-Classpathes are identified. These are the currently directories containing binary classfiles (i.e. target/classes, target/test-classes) and all jars in the classpath containing a beans.xml.
+
 
 The classes used to create the container are discovered by first initializing a list of classes to be handled as seed.
 This seed is extended subsequently. 
