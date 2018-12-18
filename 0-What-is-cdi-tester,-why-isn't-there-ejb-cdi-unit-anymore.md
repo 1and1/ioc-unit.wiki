@@ -17,4 +17,10 @@ The goal is to solve the initial problems that occur when you try to create a ne
       * *cdi-ejb-tester* contains the extensions necessary to support the extensions added by ejb-cdi-unit to cdi-unit.
 
 # Current state of development
-There is a released alpha version on maven central.
+There is a released alpha version on maven central which supports JUnit4, Weld1,Weld2,Weld3.
+If you want to try it, look into the junit4-examples.
+
+# Next steps
+* Support of JUnit5
+The alpha version meanwhile is in a state so that reworking of existing EjbCdiUnit-Tests can start.
+Experiences made during that will be included next.
